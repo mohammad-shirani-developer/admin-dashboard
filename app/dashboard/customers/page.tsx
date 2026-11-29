@@ -4,7 +4,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import type { Metadata } from "next";
-import { fetchCustomers } from "@/app/lib/api";
+import { listCustomers } from "@/app/lib/queries";
 import CustomersPageClient from "./CustomersPageClient";
 
 export const metadata: Metadata = { title: "Customers" };
@@ -22,7 +22,7 @@ const CustomersPage = async () => {
 
   await queryClient.prefetchQuery({
     queryKey: ["customers"],
-    queryFn: fetchCustomers,
+    queryFn: () => listCustomers(),
   });
 
   return (

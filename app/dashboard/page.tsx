@@ -3,7 +3,7 @@ import {
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { fetchOrders, fetchProducts, fetchUsers } from "@/app/lib/api";
+import { listOrders, listProducts, listUsers } from "@/app/lib/queries";
 import DashboardPageClient from "./DashboardPageClient";
 
 /**
@@ -20,10 +20,10 @@ const DashboardPage = async () => {
   await Promise.all([
     queryClient.prefetchQuery({
       queryKey: ["products"],
-      queryFn: fetchProducts,
+      queryFn: () => listProducts(),
     }),
-    queryClient.prefetchQuery({ queryKey: ["orders"], queryFn: fetchOrders }),
-    queryClient.prefetchQuery({ queryKey: ["users"], queryFn: fetchUsers }),
+    queryClient.prefetchQuery({ queryKey: ["orders"], queryFn: () => listOrders() }),
+    queryClient.prefetchQuery({ queryKey: ["users"], queryFn: () => listUsers() }),
   ]);
 
   return (

@@ -25,6 +25,7 @@ import {
   updateProduct,
 } from "@/app/lib/api";
 import type { ProductWriteInput } from "@/app/lib/api";
+import { expectedStatusForStock } from "./components/ProductForm";
 import type { Product } from "../types";
 import ErrorState from "../components/ErrorState";
 import TableSkeleton from "../components/TableSkeleton";
@@ -128,7 +129,7 @@ const ProductsPageClient = ({ initialQuery }: { initialQuery: string }) => {
           price: input.price,
           category: input.category,
           stock: input.stock,
-          status: input.status,
+          status: expectedStatusForStock(input.stock),
           description: input.description || undefined,
           thumbnail: input.imageUrl || undefined,
         },
@@ -261,7 +262,7 @@ const ProductsPageClient = ({ initialQuery }: { initialQuery: string }) => {
 
   const handleCreateProduct = (values: ProductFormSubmitValues) => {
     // Optimistic: the row appears instantly and is replaced by the
-    // server-created product (real id) once POST /products/add answers.
+    // server-created product (real id) once POST /api/products answers.
     createProductMutation.mutate({
       name: values.name,
       price: values.price,
