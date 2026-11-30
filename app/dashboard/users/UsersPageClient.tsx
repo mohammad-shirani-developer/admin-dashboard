@@ -381,7 +381,7 @@ const PageUsers = () => {
 
   return (
     <div className="mx-4 mt-6 pb-6 sm:mx-6 lg:mx-8">
-      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
             Users
@@ -507,7 +507,10 @@ const PageUsers = () => {
                 id="user-email"
                 type="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setFormError("");
+                }}
                 aria-invalid={Boolean(formError) || undefined}
                 aria-describedby={formError ? "user-form-error" : undefined}
                 className={inputClasses}

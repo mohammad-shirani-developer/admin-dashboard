@@ -362,7 +362,7 @@ const ProductsPageClient = ({ initialQuery }: { initialQuery: string }) => {
       )}
 
       {deletingProduct && (
-        <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-5 dark:border-red-900 dark:bg-red-950/40">
+        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-5 shadow-sm dark:border-red-900 dark:bg-red-950/40">
           <h2 className="text-lg font-semibold text-red-800 dark:text-red-300">
             Delete Product
           </h2>
@@ -456,7 +456,7 @@ const ProductsPageClient = ({ initialQuery }: { initialQuery: string }) => {
           <button
             type="button"
             onClick={clearFilters}
-            className={withClasses(secondaryButtonClasses, "px-4 py-2")}
+            className={withClasses(secondaryButtonClasses, "w-full sm:w-auto")}
           >
             Clear Filters
           </button>

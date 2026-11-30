@@ -18,28 +18,28 @@ const CustomersTable = ({ customers, onView }: CustomersTableProps) => {
           Customers with name, email, order count, total spent and status
         </caption>
         <thead className="bg-gray-50 dark:bg-gray-800/50">
-          <tr className="border-b border-gray-200 dark:border-gray-800">
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+          <tr className="border-b border-gray-200 text-gray-500 dark:border-gray-800 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Customer
             </th>
 
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Email
             </th>
 
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Orders
             </th>
 
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Total Spent
             </th>
 
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Status
             </th>
 
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Actions
             </th>
           </tr>

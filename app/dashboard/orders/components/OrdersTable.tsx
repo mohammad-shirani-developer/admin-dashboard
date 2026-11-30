@@ -1,6 +1,5 @@
 "use client";
 
-import { withClasses } from "@/app/components/ui/form-controls";
 import { formatOrderId, formatUsd } from "../../analytics";
 import StatusBadge from "../../components/StatusBadge";
 import type { Order } from "../../types";
@@ -18,23 +17,23 @@ const OrdersTable = ({ orders, onView }: OrdersTableProps) => {
           Orders with id, customer, date, total and status
         </caption>
         <thead className="bg-gray-50 dark:bg-gray-800/50">
-          <tr className="border-b border-gray-200 dark:border-gray-800">
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+          <tr className="border-b border-gray-200 text-gray-500 dark:border-gray-800 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               ID
             </th>
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Customer
             </th>
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Date
             </th>
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Total
             </th>
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Status
             </th>
-            <th scope="col" className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">
+            <th scope="col" className="px-4 py-3 font-medium">
               Actions
             </th>
           </tr>
@@ -85,9 +84,7 @@ const OrdersTable = ({ orders, onView }: OrdersTableProps) => {
                 <td className="px-4 py-3">
                   <button
                     type="button"
-                    className={withClasses(
-                      "rounded text-sm font-medium text-blue-600 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 dark:text-blue-400 dark:hover:text-blue-300 dark:focus-visible:ring-offset-gray-900",
-                    )}
+                    className="rounded text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 dark:text-blue-400 dark:hover:text-blue-300 dark:focus-visible:ring-offset-gray-900"
                     onClick={() => onView(order)}
                   >
                     View

@@ -54,7 +54,7 @@ const NotificationsMenu = () => {
         <div
           role="region"
           aria-label="Notifications panel"
-          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-800 dark:bg-gray-900"
+          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-800 dark:bg-gray-950"
         >
           <p className="text-sm font-semibold text-gray-900 dark:text-white">
             Notifications

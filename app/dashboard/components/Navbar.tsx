@@ -29,7 +29,7 @@ const Navbar = ({ onMenuClick, user }: NavbarProps) => {
   };
 
   return (
-    <header className="relative z-50 flex h-16 items-center gap-3 border-b border-gray-200 bg-white px-3 sm:px-4 dark:border-gray-800 dark:bg-gray-950">
+    <header className="sticky top-0 z-50 flex h-16 items-center gap-3 border-b border-gray-200 bg-white px-3 sm:px-4 dark:border-gray-800 dark:bg-gray-950">
       <button
         type="button"
         aria-label="Toggle navigation menu"

@@ -215,7 +215,13 @@ const ProductsTable = ({ products, onEdit, onDelete }: ProductsTableProps) => {
                 colSpan={7}
                 className="px-4 py-10 text-center text-sm text-gray-600 dark:text-gray-400"
               >
-                No products found.
+                <p className="font-medium text-gray-700 dark:text-gray-300">
+                  No products found
+                </p>
+
+                <p className="mt-1 text-gray-500 dark:text-gray-400">
+                  Try adjusting your search or filters.
+                </p>
               </td>
             </tr>
           )}
