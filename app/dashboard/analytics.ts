@@ -38,8 +38,20 @@ export const timeAgoLabel = (daysAgo: number): string => {
   return `${daysAgo} days ago`;
 };
 
-export const formatUsd = (value: number): string =>
-  `$${Math.round(value).toLocaleString()}`;
+/**
+ * Whole-dollar amounts stay compact ("$1,099"); values that actually carry
+ * cents keep them instead of silently rounding the real price away
+ * ("$99.5" -> "$99.50", never "$100").
+ */
+export const formatUsd = (value: number): string => {
+  const cents = Math.round(value * 100) / 100;
+  const hasCents = cents % 1 !== 0;
+
+  return `$${cents.toLocaleString("en-US", {
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  })}`;
+};
 
 /**
  * Display-only order id (#1001-style): cart ids are small sequential numbers,

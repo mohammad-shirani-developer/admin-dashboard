@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import FilterSelect from "@/app/components/ui/FilterSelect";
 import {
   inputClasses,
@@ -77,15 +77,23 @@ const OrdersPage = () => {
 
     const sorted = [...matches];
 
+    /* "Newest/Oldest" follow the order DATE (ISO "YYYY-MM-DD", so plain
+       string compare works), not the row id: seeded and real orders carry
+       creation dates that do not move in lockstep with ids, and the table
+       shows the date column right next to the sort label. */
     switch (sort) {
       case "oldest":
-        return sorted.sort((a, b) => a.id - b.id);
+        return sorted.sort(
+          (a, b) => a.date.localeCompare(b.date) || a.id - b.id,
+        );
       case "total-desc":
         return sorted.sort((a, b) => b.amount - a.amount);
       case "total-asc":
         return sorted.sort((a, b) => a.amount - b.amount);
       default:
-        return sorted.sort((a, b) => b.id - a.id);
+        return sorted.sort(
+          (a, b) => b.date.localeCompare(a.date) || b.id - a.id,
+        );
     }
   }, [orders, search, statusFilter, sort]);
 
@@ -118,6 +126,21 @@ const OrdersPage = () => {
     handleStatusChange("All");
     handleSortChange("newest");
   };
+
+  /* The details panel renders above the table (same pattern as the customers
+     page). When it opens — especially from a row deep in the current page —
+     scroll it into view so the click feels acknowledged instead of the
+     panel silently appearing off-screen. */
+  const detailsPanelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (selectedOrder) {
+      detailsPanelRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [selectedOrder]);
 
   if (isLoading) {
     return (
@@ -180,22 +203,11 @@ const OrdersPage = () => {
         )}
       </div>
 
-      <OrdersTable
-        orders={pageOrders}
-        onView={(order) => setSelectedOrder(order)}
-      />
-
-      <Pagination
-        page={page}
-        pageCount={pageCount}
-        totalItems={totalItems}
-        pageSize={ORDERS_PAGE_SIZE}
-        itemLabel="orders"
-        onPageChange={setPage}
-      />
-
       {selectedOrder && (
-        <div className="mt-5 rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+        <div
+          ref={detailsPanelRef}
+          className="mb-5 scroll-mt-24 rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-gray-900"
+        >
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -264,6 +276,20 @@ const OrdersPage = () => {
           </div>
         </div>
       )}
+
+      <OrdersTable
+        orders={pageOrders}
+        onView={(order) => setSelectedOrder(order)}
+      />
+
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        totalItems={totalItems}
+        pageSize={ORDERS_PAGE_SIZE}
+        itemLabel="orders"
+        onPageChange={setPage}
+      />
     </div>
   );
 };

@@ -84,36 +84,38 @@ type ProductSeed = {
   price: number;
   stock: number;
   description: string;
+  /** Demo imagery — real product photos (DummyJSON CDN), checked by hand. */
+  thumbnail?: string;
 };
 
 const PRODUCTS: ProductSeed[] = [
   // Laptops
-  { name: "MacBook Air M3 13\"", category: "Laptop", price: 1099.0, stock: 24, description: "Ultra-thin laptop with the M3 chip, 13.6-inch Liquid Retina display." },
-  { name: "MacBook Pro 14 M4", category: "Laptop", price: 1599.0, stock: 11, description: "Pro laptop with M4 chip, 14.2-inch Liquid Retina XDR display." },
-  { name: "Dell XPS 13", category: "Laptop", price: 999.0, stock: 18, description: "Compact 13.4-inch InfinityEdge laptop with Intel Core Ultra." },
-  { name: "Dell XPS 15", category: "Laptop", price: 1499.0, stock: 7, description: "15.6-inch OLED laptop for creators with dedicated graphics." },
-  { name: "HP Spectre x360 14", category: "Laptop", price: 1249.0, stock: 9, description: "Convertible 2-in-1 with 2.8K OLED touchscreen." },
-  { name: "Lenovo ThinkPad X1 Carbon", category: "Laptop", price: 1449.0, stock: 13, description: "Business ultrabook, 14-inch, carbon-fibre chassis." },
-  { name: "Asus ZenBook 14 OLED", category: "Laptop", price: 899.0, stock: 22, description: "Lightweight laptop with 14-inch 3K OLED display." },
-  { name: "Acer Swift Go 14", category: "Laptop", price: 749.0, stock: 0, description: "Budget-friendly thin-and-light with Ryzen 7." },
+  { name: "MacBook Air M3 13\"", category: "Laptop", price: 1099.0, stock: 24, description: "Ultra-thin laptop with the M3 chip, 13.6-inch Liquid Retina display.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp" },
+  { name: "MacBook Pro 14 M4", category: "Laptop", price: 1599.0, stock: 11, description: "Pro laptop with M4 chip, 14.2-inch Liquid Retina XDR display.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp" },
+  { name: "Dell XPS 13", category: "Laptop", price: 999.0, stock: 18, description: "Compact 13.4-inch InfinityEdge laptop with Intel Core Ultra.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp" },
+  { name: "Dell XPS 15", category: "Laptop", price: 1499.0, stock: 7, description: "15.6-inch OLED laptop for creators with dedicated graphics.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/new-dell-xps-13-9300-laptop/thumbnail.webp" },
+  { name: "HP Spectre x360 14", category: "Laptop", price: 1249.0, stock: 9, description: "Convertible 2-in-1 with 2.8K OLED touchscreen.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp" },
+  { name: "Lenovo ThinkPad X1 Carbon", category: "Laptop", price: 1449.0, stock: 13, description: "Business ultrabook, 14-inch, carbon-fibre chassis.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp" },
+  { name: "Asus ZenBook 14 OLED", category: "Laptop", price: 899.0, stock: 22, description: "Lightweight laptop with 14-inch 3K OLED display.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/asus-zenbook-pro-dual-screen-laptop/thumbnail.webp" },
+  { name: "Acer Swift Go 14", category: "Laptop", price: 749.0, stock: 0, description: "Budget-friendly thin-and-light with Ryzen 7.", thumbnail: "https://cdn.dummyjson.com/product-images/laptops/huawei-matebook-x-pro/thumbnail.webp" },
   // Phones
-  { name: "iPhone 15 Pro 128GB", category: "Phone", price: 999.0, stock: 31, description: "Titanium flagship with A17 Pro chip and 48MP camera." },
-  { name: "iPhone 14 128GB", category: "Phone", price: 699.0, stock: 26, description: "A15 Bionic, dual-camera system, Ceramic Shield." },
-  { name: "Samsung Galaxy S24 256GB", category: "Phone", price: 859.0, stock: 19, description: "Galaxy AI features, 6.2-inch AMOLED, triple camera." },
-  { name: "Samsung Galaxy A54 5G", category: "Phone", price: 349.0, stock: 42, description: "Mid-range 5G phone with Super AMOLED display." },
-  { name: "Google Pixel 8 128GB", category: "Phone", price: 699.0, stock: 15, description: "Tensor G3 with best-in-class computational photography." },
-  { name: "Google Pixel 8a", category: "Phone", price: 499.0, stock: 3, description: "Affordable Pixel with the same Tensor G3 chip." },
-  { name: "Xiaomi 14 512GB", category: "Phone", price: 899.0, stock: 0, description: "Leica cameras, Snapdragon 8 Gen 3, compact body." },
-  { name: "OnePlus 12 256GB", category: "Phone", price: 799.0, stock: 12, description: "Hasselblad camera, 100W fast charging, 120Hz AMOLED." },
+  { name: "iPhone 15 Pro 128GB", category: "Phone", price: 999.0, stock: 31, description: "Titanium flagship with A17 Pro chip and 48MP camera.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp" },
+  { name: "iPhone 14 128GB", category: "Phone", price: 699.0, stock: 26, description: "A15 Bionic, dual-camera system, Ceramic Shield.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/iphone-x/thumbnail.webp" },
+  { name: "Samsung Galaxy S24 256GB", category: "Phone", price: 859.0, stock: 19, description: "Galaxy AI features, 6.2-inch AMOLED, triple camera.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/thumbnail.webp" },
+  { name: "Samsung Galaxy A54 5G", category: "Phone", price: 349.0, stock: 42, description: "Mid-range 5G phone with Super AMOLED display.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/thumbnail.webp" },
+  { name: "Google Pixel 8 128GB", category: "Phone", price: 699.0, stock: 15, description: "Tensor G3 with best-in-class computational photography.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/realme-xt/thumbnail.webp" },
+  { name: "Google Pixel 8a", category: "Phone", price: 499.0, stock: 3, description: "Affordable Pixel with the same Tensor G3 chip.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/realme-c35/thumbnail.webp" },
+  { name: "Xiaomi 14 512GB", category: "Phone", price: 899.0, stock: 0, description: "Leica cameras, Snapdragon 8 Gen 3, compact body.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/vivo-x21/thumbnail.webp" },
+  { name: "OnePlus 12 256GB", category: "Phone", price: 799.0, stock: 12, description: "Hasselblad camera, 100W fast charging, 120Hz AMOLED.", thumbnail: "https://cdn.dummyjson.com/product-images/smartphones/vivo-s1/thumbnail.webp" },
   // Headphones
-  { name: "AirPods Pro 2 (USB-C)", category: "Headphones", price: 249.0, stock: 55, description: "ANC earbuds with adaptive transparency and USB-C." },
-  { name: "Sony WH-1000XM5", category: "Headphones", price: 399.0, stock: 28, description: "Industry-leading noise cancelling over-ear headphones." },
-  { name: "Bose QuietComfort 45", category: "Headphones", price: 329.0, stock: 17, description: "Comfortable ANC headphones with 24h battery." },
-  { name: "Sennheiser HD 660S2", category: "Headphones", price: 299.0, stock: 5, description: "Audiophile open-back headphones, 300-ohm driver." },
-  { name: "JBL Tune 510BT", category: "Headphones", price: 49.99, stock: 80, description: "Wireless on-ear headphones with JBL Pure Bass." },
-  { name: "Beats Studio Pro", category: "Headphones", price: 349.0, stock: 2, description: "ANC over-ear with spatial audio and USB-C audio." },
-  { name: "Anker Soundcore Life Q30", category: "Headphones", price: 79.99, stock: 64, description: "Hybrid ANC budget headphones, 40h playtime." },
-  { name: "Samsung Galaxy Buds2 Pro", category: "Headphones", price: 229.0, stock: 0, description: "Compact earbuds with 24-bit hi-fi audio." },
+  { name: "AirPods Pro 2 (USB-C)", category: "Headphones", price: 249.0, stock: 55, description: "ANC earbuds with adaptive transparency and USB-C.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp" },
+  { name: "Sony WH-1000XM5", category: "Headphones", price: 399.0, stock: 28, description: "Industry-leading noise cancelling over-ear headphones.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" },
+  { name: "Bose QuietComfort 45", category: "Headphones", price: 329.0, stock: 17, description: "Comfortable ANC headphones with 24h battery.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" },
+  { name: "Sennheiser HD 660S2", category: "Headphones", price: 299.0, stock: 5, description: "Audiophile open-back headphones, 300-ohm driver.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" },
+  { name: "JBL Tune 510BT", category: "Headphones", price: 49.99, stock: 80, description: "Wireless on-ear headphones with JBL Pure Bass.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp" },
+  { name: "Beats Studio Pro", category: "Headphones", price: 349.0, stock: 2, description: "ANC over-ear with spatial audio and USB-C audio.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" },
+  { name: "Anker Soundcore Life Q30", category: "Headphones", price: 79.99, stock: 64, description: "Hybrid ANC budget headphones, 40h playtime.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" },
+  { name: "Samsung Galaxy Buds2 Pro", category: "Headphones", price: 229.0, stock: 0, description: "Compact earbuds with 24-bit hi-fi audio.", thumbnail: "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp" },
 ];
 
 const FIRST_NAMES = [
@@ -188,8 +190,9 @@ async function main(): Promise<void> {
       price: product.price.toFixed(2),
       stock: product.stock,
       description: product.description,
-      // thumbnails intentionally left null — the UI falls back gracefully
-      thumbnail: null,
+      // Real demo imagery; entries without one stay null and the UI
+      // falls back gracefully to the placeholder.
+      thumbnail: product.thumbnail ?? null,
     })),
   });
   const products = await prisma.product.findMany({

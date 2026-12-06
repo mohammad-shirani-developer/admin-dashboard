@@ -141,8 +141,14 @@ const DashboardPage = () => {
 
   const orders = useMemo(() => ordersQuery.data ?? [], [ordersQuery.data]);
 
+  /* "Recent" means the newest creation dates (ISO strings compare
+     lexically), matching what the Orders page treats as newest — row ids
+     do not track order dates. */
   const latestOrders = useMemo(
-    () => [...orders].sort((a, b) => b.id - a.id).slice(0, 5),
+    () =>
+      [...orders]
+        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id)
+        .slice(0, 5),
     [orders],
   );
 

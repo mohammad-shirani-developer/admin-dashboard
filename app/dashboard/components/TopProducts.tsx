@@ -58,7 +58,10 @@ const TopProducts = ({ orders }: TopProductsProps) => {
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="truncate text-sm font-medium text-gray-900 dark:text-gray-100">
+                  <p
+                    className="truncate text-sm font-medium text-gray-900 dark:text-gray-100"
+                    title={product.title}
+                  >
                     {product.title}
                   </p>
 
