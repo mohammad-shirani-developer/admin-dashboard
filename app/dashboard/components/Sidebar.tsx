@@ -114,7 +114,10 @@ const Sidebar = ({ isOpen, onNavigate }: SidebarProps) => {
           lg:flex`}
       >
         <div className="mb-6 flex items-center gap-3 px-2 pt-1">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600">
+          {/* text-white is explicit: the icon sits on the blue square, so it
+             must not inherit the sidebar's theme-dependent text color (it was
+             near-invisible dark-on-blue in light mode). */}
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white">
             <LayoutGrid className="h-5 w-5" aria-hidden="true" />
           </div>
           <span className="text-lg font-bold">TechAdmin</span>
