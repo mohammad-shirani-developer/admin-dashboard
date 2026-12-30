@@ -49,7 +49,7 @@ const StatCard = ({
           <span
             className={`inline-flex items-center gap-0.5 font-medium ${
               isPositive
-                ? "text-emerald-600 dark:text-emerald-400"
+                ? "text-emerald-700 dark:text-emerald-400"
                 : "text-red-600 dark:text-red-400"
             }`}
           >
@@ -60,7 +60,7 @@ const StatCard = ({
             )}
             {change}
           </span>
-          <span className="text-gray-400 dark:text-gray-500">
+          <span className="text-gray-500 dark:text-gray-400">
             from last week
           </span>
         </p>

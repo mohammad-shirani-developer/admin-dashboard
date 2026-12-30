@@ -84,7 +84,7 @@ const Sidebar = ({ isOpen, onNavigate }: SidebarProps) => {
           "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400",
           active
             ? "bg-blue-600 text-white"
-            : "text-gray-400 hover:bg-white/5 hover:text-white",
+            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white",
         )}
       >
         <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -103,11 +103,13 @@ const Sidebar = ({ isOpen, onNavigate }: SidebarProps) => {
         />
       )}
 
-      {/* Navy slate-900 in BOTH themes — the mockup keeps the sidebar dark. */}
+      {/* Follows the active theme: white panel in light mode, navy slate-900
+          in dark mode. */}
       <aside
         aria-label="Dashboard navigation"
-        className={`fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-60 flex-col bg-slate-900 p-4 text-white
+        className={`fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-60 flex-col border-r border-gray-200 bg-white p-4 text-gray-900
           lg:top-0 lg:h-screen
+          dark:border-gray-800 dark:bg-slate-900 dark:text-white
           ${isOpen ? "flex" : "hidden"}
           lg:flex`}
       >
@@ -125,9 +127,9 @@ const Sidebar = ({ isOpen, onNavigate }: SidebarProps) => {
           {NAV_ITEMS.map(renderItem)}
         </nav>
 
-        <div className="mt-6 border-t border-white/10 pt-4">
+        <div className="mt-6 border-t border-gray-200 pt-4 dark:border-white/10">
           <p
-            className="px-3 pb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase"
+            className="px-3 pb-2 text-xs font-semibold tracking-wider text-gray-500 uppercase dark:text-gray-400"
             id="sidebar-settings-label"
           >
             Settings

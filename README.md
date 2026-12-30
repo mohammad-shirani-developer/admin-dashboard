@@ -18,6 +18,8 @@ A full-stack admin panel built with Next.js 16 (App Router), Prisma 7 and Postgr
 - CRUD for orders, customers, products and users through validated forms
   (`react-hook-form` + `zod`)
 - Profile page for the signed-in user
+- Light/dark theme toggle (follows the OS preference by default); the navbar,
+  sidebar, panels and charts restyle for the active theme
 - Money formatting that preserves real cents, and human-readable date
   labels throughout
 - Seed script with demo products (real thumbnails), orders and users
